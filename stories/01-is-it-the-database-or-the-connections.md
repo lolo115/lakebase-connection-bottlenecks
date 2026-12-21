@@ -112,7 +112,7 @@ Start with the dashboards. They take seconds to read and often point you in the 
 
 - **Monitoring > Metrics, "Postgres connections count"** shows Active, Idle, Total and Max. Total close to Max means you are about to hit the ceiling. Many Idle connections mean pools that are larger than needed, or leaked connections. Active consistently high means the database itself is busy: look at CPU next.
 - **Monitoring > Active queries** lists running queries with their duration (from `pg_stat_activity`).
-- **Monitoring > Insights** (Beta, turned on in the project settings) is a background agent that reviews the project's telemetry and reports issues with evidence and recommendations. The example in the documentation is a connection problem: an idle-in-transaction session that held row locks and blocked other updates.
+- **Monitoring > Insights** ([turned on in the project settings](https://docs.databricks.com/aws/en/oltp/projects/observability-ai-insights)) is a background agent that reviews the project's telemetry and reports issues with evidence and recommendations. The example in the documentation is a connection problem: an idle-in-transaction session that held row locks and blocked other updates.
 
 ### In SQL
 
@@ -201,9 +201,9 @@ Two traps are worth knowing before you draw conclusions from `pg_stat_activity` 
 
 One more test isolates the pooler. When a problem shows up through the pooler (an unexpected setting, a missing temporary table or prepared statement, new connections failing), connect directly with the same role and repeat. If the direct connection behaves, the cause is on the pooled path.
 
-### History: Lakebase system tables (Beta)
+### History: Lakebase system tables
 
-Everything above shows the present. A bottleneck that happened at 3 a.m. needs history, and this is where the Lakebase system tables come in. With the **Lakebase Observability in System Tables** preview turned on by a workspace admin, Lakebase writes telemetry into the `system.lakebase` schema, kept for 7 days and queried from Databricks SQL. By default, users who are both account admin and metastore admin can read it, and anyone who can read the schema sees every project of the account. The tables are keyed by project UID rather than by name, so start by getting it:
+Everything above shows the present. A bottleneck that happened at 3 a.m. needs history, and this is where the Lakebase system tables come in. With **[Lakebase Observability in System Tables](https://docs.databricks.com/aws/en/oltp/projects/observability-telemetry-reference)** turned on by a workspace admin, Lakebase writes telemetry into the `system.lakebase` schema, kept for 7 days and queried from Databricks SQL. By default, users who are both account admin and metastore admin can read it, and anyone who can read the schema sees every project of the account. The tables are keyed by project UID rather than by name, so start by getting it:
 
 ```bash
 databricks postgres get-project projects/<project> -o json | jq -r '.uid'
@@ -339,5 +339,5 @@ These are the conditions behind every number and code sample of the series:
 - Lakebase Autoscaling project in AWS eu-central-1, Postgres 17.11, fixed-size computes of 0.5 CU and 1 CU.
 - Clients: Databricks serverless compute (environment version 4, Python 3.12) for latency and load figures; a macOS laptop for functional tests.
 - Databricks CLI 1.21.0, databricks-sdk 0.166.0, SQLAlchemy 2.1.8, psycopg 3.3.8 on the laptop and 3.2.10 on serverless (3.3.8 aborted at import on serverless environment version 4 in our runs).
-- Lakebase Observability in System Tables (Beta) enabled on the test workspace for the history queries.
+- [Lakebase Observability in System Tables](https://docs.databricks.com/aws/en/oltp/projects/observability-telemetry-reference) enabled on the test workspace for the history queries.
 - Limits and pooler configuration checked against the Lakebase documentation pages on computes, connection pooling, authentication, Postgres roles, metrics, Insights and system tables, last on November 25, 2026, when we also reran the pooler tests with OAuth tokens.
