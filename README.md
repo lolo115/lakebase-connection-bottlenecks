@@ -12,7 +12,7 @@ Lakebase Postgres: direct connections, the built-in pooler, and application pool
 ## Layout
 
 ```
-stories/          one Markdown file per Medium story
+stories/          one Markdown file per Medium story, plus a .docx export of the same story
 stories/images/   tables rendered as PNG (1400 px wide)
 tables/           Markdown source of every table
 tools/            render_tables.py: tables/*.md -> stories/images/*.png
