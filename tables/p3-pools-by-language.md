@@ -7,4 +7,4 @@
 | Node.js | node-postgres `pg.Pool` | `password` can be an async function | `max`, `idleTimeoutMillis`,<br>  `connectionTimeoutMillis`, `maxLifetimeSeconds` |
 | Node.js | `@databricks/lakebase` | `createLakebasePool` handles OAuth token refresh for you,<br>  with database credential tokens that the pooler accepts | Built on `pg.Pool` |
 | Go | pgx `pgxpool` | `BeforeConnect` hook sets the password | `MaxConns`, `MinConns`, `MaxConnLifetime`, `MaxConnIdleTime` |
-| .NET | Npgsql (built-in pool) | `NpgsqlDataSourceBuilder.UsePeriodicPasswordProvider` | `Maximum Pool Size`, `Minimum Pool Size`, <br>`Timeout`, `Connection Lifetime` |
+| .NET | Npgsql (built-in pool) | `NpgsqlDataSourceBuilder.`<br>`UsePeriodicPasswordProvider` | `Maximum Pool Size`, `Minimum Pool Size`, <br>`Timeout`, `Connection Lifetime` |
