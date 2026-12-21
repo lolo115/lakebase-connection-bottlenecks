@@ -1,4 +1,4 @@
-| Language | Pool | Supplying a fresh OAuth token | Size / wait / lifetime settings |
+| <div style="width:290px">property</div>  Language | Pool | Supplying a fresh OAuth token | Size / wait / lifetime settings |
 |---|---|---|---|
 | Python | psycopg_pool | Custom connection class that fetches the token in `connect()` <br> (pattern in the Lakebase documentation) | `min_size`, `max_size`, `timeout`, `max_lifetime` |
 | Python | asyncpg `create_pool` | `password` accepts a function or coroutine function | `min_size`, `max_size`, `max_inactive_connection_lifetime` |
